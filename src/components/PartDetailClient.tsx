@@ -444,10 +444,15 @@ export default function PartDetailClient({ part, owner }: Props) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left: Fusion 360 Step-by-step Instructions */}
         <section className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0f172a] p-5 space-y-4">
-          <h2 className="font-bold text-base text-white flex items-center gap-2">
-            <FileCode2 className="w-5 h-5 text-blue-400" />
-            Fusion 360 Çizim Adımları (Tam Tanımlı Sketch!)
-          </h2>
+          <div>
+            <h2 className="font-bold text-base text-white flex items-center gap-2">
+              <FileCode2 className="w-5 h-5 text-blue-400" />
+              Fusion 360 Çizim Adımları (Kenardan Kenara Net Ölçüler!)
+            </h2>
+            <p className="text-xs text-cyan-300/90 mt-1">
+              Teknik çizimdeki tolerans notlarını (±0.5, H7, g6, k6) düz sayı alın; tüm delik, kanal, pah ve yön ölçüleri aşağıda hesaplanmış olarak hazırdır.
+            </p>
+          </div>
 
           <ol className="space-y-2.5 text-sm text-slate-200">
             {part.steps.map((st, idx) => (
