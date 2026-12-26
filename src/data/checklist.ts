@@ -38,8 +38,8 @@ export const ME104_DELIVERABLES: DeliverableItem[] = [
   {
     id: "del-toolbox",
     category: "Montaj & Hareket",
-    title: "7 Toolbox Ailesi (T1–T7) Eklendi (Ödev Şartı: Min. 5)",
-    detail: "Insert Fastener (ISO/DIN cıvata, somun, pul) + McMaster-Carr (6207-2RS, DIN 471/472, DIN 988, perçin/kaynak somun, IEC 90L B5, G1/4\" dirsek).",
+    title: "6 Toolbox Parçası / 21 Adet Eklendi (Ödev Şartı: Min. 5)",
+    detail: "6207-2RS Rulman (8), IEC 90L B5 Motor (1), M10×90 Cıvata (2), DIN 985 M10 Somun (2), M10×35 Cıvata (4), ISO 7089 M10 Pul (4).",
     ownerHint: "Montajcı",
   },
   {

@@ -1,4 +1,5 @@
 import { getSupabaseClient, isSupabaseConfigured, STORAGE_BUCKET } from "./supabase";
+import { getPartByCode } from "@/data/parts";
 
 export interface SubmissionRecord {
   part_code: string;
@@ -11,6 +12,7 @@ export interface SubmissionRecord {
   review_comment: string;
   updated_at: string;
   download_url: string;
+  raw_url?: string;
 }
 
 export interface PortalState {
@@ -28,10 +30,19 @@ export async function fetchPortalState(): Promise<PortalState> {
     ]);
     const submissions: Record<string, SubmissionRecord> = {};
     for (const row of subRes.data || []) {
-      const { data: pub } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(row.storage_path);
+      const standardFileName =
+        getPartByCode(row.part_code)?.f3dFileName || row.file_name;
+      const { data: pubDownload } = sb.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(row.storage_path, { download: standardFileName });
+      const { data: pubRaw } = sb.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(row.storage_path);
       submissions[row.part_code] = {
         ...row,
-        download_url: pub.publicUrl,
+        file_name: standardFileName,
+        download_url: pubDownload.publicUrl,
+        raw_url: pubRaw.publicUrl,
       };
     }
     const checklist: Record<string, boolean> = {};
@@ -83,8 +94,17 @@ export async function uploadPartFile(params: {
       .upsert(record, { onConflict: "part_code" });
     if (dbErr) throw new Error("Veritabanı kayıt hatası: " + dbErr.message);
 
-    const { data: pub } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(storagePath);
-    return { ...record, download_url: pub.publicUrl };
+    const { data: pubDownload } = sb.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(storagePath, { download: finalFileName });
+    const { data: pubRaw } = sb.storage
+      .from(STORAGE_BUCKET)
+      .getPublicUrl(storagePath);
+    return {
+      ...record,
+      download_url: pubDownload.publicUrl,
+      raw_url: pubRaw.publicUrl,
+    };
   }
 
   const fd = new FormData();

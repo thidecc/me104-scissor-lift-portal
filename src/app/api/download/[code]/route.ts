@@ -1,6 +1,7 @@
 import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
 import { getLocalUploadPath, readLocalDb } from "@/lib/localStore";
+import { getPartByCode } from "@/data/parts";
 
 export async function GET(
   _req: NextRequest,
@@ -17,10 +18,11 @@ export async function GET(
     return NextResponse.json({ error: "Dosya diskte bulunamadı" }, { status: 404 });
   }
   const buf = fs.readFileSync(filePath);
+  const downloadName = getPartByCode(code)?.f3dFileName || rec.file_name;
   return new NextResponse(buf, {
     headers: {
       "Content-Type": "application/octet-stream",
-      "Content-Disposition": `attachment; filename="${rec.file_name}"`,
+      "Content-Disposition": `attachment; filename="${downloadName}"`,
     },
   });
 }

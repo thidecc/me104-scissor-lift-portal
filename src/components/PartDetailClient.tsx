@@ -252,7 +252,7 @@ export default function PartDetailClient({ part, owner }: Props) {
         {/* Exact Required File Name Box */}
         <div className="bg-slate-900/90 border border-slate-700 rounded-xl p-3 shrink-0 lg:min-w-[320px]">
           <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-            Fusion 360 Kayıt Dosya Adı (.f3d)
+            Fusion 360 İngilizce Dosya Adı (.f3d) — BOM için
           </div>
           <div className="flex items-center justify-between gap-2">
             <code className="text-xs sm:text-sm font-mono text-emerald-300 break-all">
@@ -516,7 +516,7 @@ export default function PartDetailClient({ part, owner }: Props) {
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-emerald-500/20">
                   <a
                     href={submission.download_url}
-                    download={submission.file_name}
+                    download={part.f3dFileName}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
                   >
                     <Download className="w-3.5 h-3.5" /> .f3d İndir

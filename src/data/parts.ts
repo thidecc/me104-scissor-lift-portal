@@ -80,12 +80,12 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
-function imgPaths(base: string) {
+function imgPaths(base: string, f3dFileName: string) {
   return {
     drawingFull: `/assets/parts/${base}.png`,
     drawing2d: `/assets/parts-2d/${base}.png`,
     preview3d: `/assets/parts-3d/${base}.png`,
-    f3dFileName: `${base}.f3d`,
+    f3dFileName,
   };
 }
 
@@ -101,7 +101,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "4300 × 140 × 80 mm (t = 6)",
     pdfPage: 12,
-    ...imgPaths("P01_Alt_Sasi_Uzun_Yan_Kirisi"),
+    ...imgPaths("P01_Alt_Sasi_Uzun_Yan_Kirisi", "P01_Lower_Base_Main_Beam.f3d"),
     steps: [
       "YZ düzleminde 80×140 dış, 68×128 iç (t=6) dikdörtgen kutu profil çiz.",
       "Extrude Symmetric 4300 mm (X = -2150..+2150).",
@@ -125,7 +125,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1400 × 100 × 100 mm (t = 8)",
     pdfPage: 15,
-    ...imgPaths("P04_Alt_Sasi_Silindir_Baglanti_Kirisi"),
+    ...imgPaths("P04_Alt_Sasi_Silindir_Baglanti_Kirisi", "P04_Cylinder_Support_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 100×100 dış, 84×84 iç (t=8) kare profil çiz.",
       "Extrude Symmetric 1400 mm (Y = -700..+700).",
@@ -149,7 +149,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "100 × 100 × 120 mm (İç aralık 67, Ø35, R45)",
     pdfPage: 17,
-    ...imgPaths("P06_Sabit_Mafsal_Catal_Braketi"),
+    ...imgPaths("P06_Sabit_Mafsal_Catal_Braketi", "P06_Fixed_Pivot_Clevis_Bracket.f3d"),
     steps: [
       "Taban plakası: 100×100×12 mm Extrude yap.",
       "Üstüne 2 adet 15 mm kalınlıkta kulak (iç aralık 67 mm, toplam 97 mm, Y'de ortalı), yükseklik 120 mm, tepe R45, pim deliği tabandan h=75 mm'de Ø35 H7.",
@@ -168,7 +168,7 @@ export const PARTS: PartSpec[] = [
     qty: 1,
     dimensions: "Etek 580×420×10 | Tank 500×340×220 | Manifold 130×110×95",
     pdfPage: 41,
-    ...imgPaths("P30_HPU_Tank_Etek_Manifold"),
+    ...imgPaths("P30_HPU_Tank_Etek_Manifold", "P30_HPU_Tank_and_Manifold.f3d"),
     steps: [
       "Taban eteği: 580×420×10 mm çiz, 540×380 mm eksende 4× Ø11 delik aç (tank duvarından +20 mm açık!).",
       "Üstüne ortalı 500×340×220 mm yağ tankı gövdesini Extrude (Join) yap.",
@@ -188,7 +188,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "4400 × 140 × 60 mm (tw=7, tf=10, 12× Ø11 üst flanş)",
     pdfPage: 42,
-    ...imgPaths("P31_Ust_Platform_Cevre_Kirisi_UPN140"),
+    ...imgPaths("P31_Ust_Platform_Cevre_Kirisi_UPN140", "P31_Upper_Platform_Side_Channel.f3d"),
     steps: [
       "YZ düzleminde UPN 140 C-profili çiz (140×60, tw=7, tf=10) ve 4400 mm Extrude Symmetric yap.",
       "Üst flanşa dış gövdeden 17 mm içeride (Y=±883) 12× Ø11 delik aç (6 grup × 2 delik, 56 mm aralıklı: X = ±427,5±28, ±1282,5±28, ±2137,5±28).",
@@ -213,7 +213,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1680 × 140 × 100 mm (t=6, üst 8× M10)",
     pdfPage: 44,
-    ...imgPaths("P32B_Ust_Platform_Uc_Enine_Kirisi"),
+    ...imgPaths("P32B_Ust_Platform_Uc_Enine_Kirisi", "P32B_Upper_End_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 100×140 dış, 88×128 iç (t=6) kutu profil çiz, 1680 mm Extrude Symmetric yap.",
       "ÜST yüzeye 8× Ø11 delik aç (X_lokal = ±28, iç cidara +16 mm): 4 köşe iç deliği Y = ±827 (uçtan 13 mm) + kısa kenar orta dikmesi Y = ±28 (56×56).",
@@ -237,7 +237,7 @@ export const PARTS: PartSpec[] = [
     qty: 1,
     dimensions: "4400 × 1800 × 6 mm (56× Ø11)",
     pdfPage: 46,
-    ...imgPaths("P33_Ust_Platform_Zemin_Saci"),
+    ...imgPaths("P33_Ust_Platform_Zemin_Saci", "P33_Upper_Platform_Deck_Plate.f3d"),
     steps: [
       "XY düzleminde 4400×1800 dikdörtgen çiz, 6 mm Extrude yap.",
       "14 adet P34 dikmesi için eşit 855 mm adımla 56×56 mm paternde toplam 56× Ø11 delik aç:",
@@ -257,7 +257,7 @@ export const PARTS: PartSpec[] = [
     qty: 14,
     dimensions: "40×40×3 (1100 mm) + Flanş 80×80×8",
     pdfPage: 47,
-    ...imgPaths("P34_Korkuluk_Ana_Dikmesi"),
+    ...imgPaths("P34_Korkuluk_Ana_Dikmesi", "P34_Guardrail_Main_Post.f3d"),
     steps: [
       "ANA MODEL (P34A — 8 Adet): 80×80×8 flanş (4×Ø11, 56×56) + üstüne 40×40×3 kare boru (toplam boy 1100 mm). Ön-arka 1 yüzde Z=150/550/950'de 3× Ø11 geçiş deliği.",
       "Fusion 360'ta Paste New ile 3 bağlantısız varyant oluştur (veya 4 ayrı dosya olarak da kaydedebilirsin):",
@@ -278,7 +278,7 @@ export const PARTS: PartSpec[] = [
     qty: 13,
     dimensions: "811 × 1050 × 30 mm | 6× Çapraz L-Kulak (30×34×6)",
     pdfPage: 48,
-    ...imgPaths("P35_Sari_Kafes_Korkuluk_Paneli"),
+    ...imgPaths("P35_Sari_Kafes_Korkuluk_Paneli", "P35_Safety_Guardrail_Panel.f3d"),
     steps: [
       "811×1050 dış çerçeve (30×30×2 kare profil) + ortada yatay kayıt + içi 50×50×4 tel kafes (veya temiz desen).",
       "6 adet ÇAPRAZ OFSETLİ L-kulak (30 yükseklik × 34 uzunluk × 6 kalınlık), alttan 100 / 500 / 900 mm'de:",
@@ -299,7 +299,7 @@ export const PARTS: PartSpec[] = [
     qty: 1,
     dimensions: "799 × 1050 × 30 mm (İç yüz dikey menteşe + sürgü)",
     pdfPage: 49,
-    ...imgPaths("P36_Sari_Kafes_Emniyet_Erisim_Kapisi"),
+    ...imgPaths("P36_Sari_Kafes_Emniyet_Erisim_Kapisi", "P36_Safety_Access_Gate.f3d"),
     steps: [
       "799×1050×30 mm dış çerçeve (30×30×2) + orta kayıt + kafes hasır.",
       "DİKEY MENTEŞE: 2× Ø20/Ø10 H7 × 40 mm burcu (Z=145..185 & 945..985) kapının İÇ YÜZÜNE (Y=+840), sol kenar eksenine (X=-397,5) kaynaklı çiz!",
@@ -320,7 +320,7 @@ export const PARTS: PartSpec[] = [
     qty: 16,
     dimensions: "1920 × 120 × 60 mm (t=6, 1800 eksen, 3×Ø45 H7, P19 Ø12,5)",
     pdfPage: 20,
-    ...imgPaths("P09_Dis_Makas_Kolu"),
+    ...imgPaths("P09_Dis_Makas_Kolu", "P09_Outer_Scissor_Arm.f3d"),
     steps: [
       "XZ'de 1800 eksenli, R60 yuvarlatmalı (top. 1920×120) slot çiz, 60 mm Extrude Symmetric yap.",
       "3× Ø45 H7 delik aç (X = -900, 0, +900).",
@@ -340,7 +340,7 @@ export const PARTS: PartSpec[] = [
     qty: 12,
     dimensions: "1920 × 120 × 60 mm (t=6, 1800 eksen, 3×Ø45 H7)",
     pdfPage: 21,
-    ...imgPaths("P10_Ust_Kat_Ic_Kolu"),
+    ...imgPaths("P10_Ust_Kat_Ic_Kolu", "P10_Upper_Inner_Scissor_Arm.f3d"),
     steps: [
       "P09 ile aynı dış geometri (1920×120×60, 3×Ø45 H7, 2× 810×108 R10 iç cep). DİKKAT: P10'da P19 deliği YOKTUR!",
       "Katı gövde bittikten sonra İÇ (P14 flanşı olmayan) yüzüne orta Ø45'ten sabit uca doğru 350 mm'de Ø88,9 daireyi MONTAJ_REF_P10_IC sketch'i olarak çiz (EXTRUDE ETME!).",
@@ -363,7 +363,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "1920 × 120 × 60 mm (t=8, 1800 eksen, 3×Ø45 H7)",
     pdfPage: 22,
-    ...imgPaths("P11_1Kat_Tahrik_Ic_Kolu"),
+    ...imgPaths("P11_1Kat_Tahrik_Ic_Kolu", "P11_Lower_Drive_Inner_Arm.f3d"),
     steps: [
       "P10 ile aynı dış geometri (1920×120×60, 3×Ø45 H7) fakat et kalınlığı t = 8 mm (iç cepler 2× 810×104 mm, R10 köşeli!).",
       "Katı gövde bittikten sonra İÇ (P14 flanşı olmayan) yüzüne üst sabit Ø45 merkezinden 450 mm içeride 100×100 kareyi MONTAJ_REF_P11_IC sketch'i olarak çiz (EXTRUDE ETME!).",
@@ -386,7 +386,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1140 × 100 × 100 mm (t = 8)",
     pdfPage: 24,
-    ...imgPaths("P13_Hidrolik_Itme_Enine_Kirisi"),
+    ...imgPaths("P13_Hidrolik_Itme_Enine_Kirisi", "P13_Hydraulic_Push_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 100×100 dış, 84×84 iç (t=8) kare profil çiz, 1140 mm Extrude Symmetric yap.",
       "Katı gövde bittikten sonra ALT yüzüne 4× Üst P28 kulağı için MONTAJ_REF_P13_ALT sketch'ini çiz (EXTRUDE ETME!).",
@@ -409,7 +409,7 @@ export const PARTS: PartSpec[] = [
     qty: 12,
     dimensions: "140 × 110 × 74 mm (U-profil iç 62, t=6, delik x=35, z=34)",
     pdfPage: 30,
-    ...imgPaths("P19_Ucgen_Bakim_Emniyet_Takozu"),
+    ...imgPaths("P19_Ucgen_Bakim_Emniyet_Takozu", "P19_Maintenance_Safety_Chock.f3d"),
     steps: [
       "YZ'de dış genişlik 74, iç genişlik 62, et kalınlığı t=6 mm U-profil çiz, 140 mm Extrude yap.",
       "XZ yan yüzden taban 140, tepe 30 (ortalı), yükseklik 110 mm yamuk profille yan kanatları kes.",
@@ -428,7 +428,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "Ø94 × 40 mm (Ø72 H7 × 28,5, DIN 472 Ø72 kanal)",
     pdfPage: 32,
-    ...imgPaths("P21_Kilavuz_Tekerlegi"),
+    ...imgPaths("P21_Kilavuz_Tekerlegi", "P21_Guide_Roller_Wheel.f3d"),
     steps: [
       "XY'de yarım kesit çiz (Revolve 360°): toplam boy 40, dış yarıçap 47 (Ø94).",
       "İç delik sol 11,5 mm boyunca r=30 (Ø60 fatura), sağ 28,5 mm boyunca r=36 (Ø72 H7 rulman yuvası), dip köşe R0,5 Fillet.",
@@ -447,7 +447,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø115 / Ø100 H8 × 740 (Toplam 810, M105×2×35, 2× G1/4\")",
     pdfPage: 35,
-    ...imgPaths("P24_Hidrolik_Silindir_Kovani"),
+    ...imgPaths("P24_Hidrolik_Silindir_Kovani", "P24_Hydraulic_Cylinder_Barrel.f3d"),
     steps: [
       "Boru (Revolve): x=35..775 (740 mm), dış Ø115, dip kapak 20 mm (x=35..55), iç honlu delik Ø100 H8 (x=55..740).",
       "Ağızda x=740..775 boyunca 35 mm M105×2 iç diş (Thread) aç.",
@@ -467,7 +467,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø55 f7 / Ø40 Boyun (x=21..42) | Toplam 985 mm",
     pdfPage: 36,
-    ...imgPaths("P25_Hidrolik_Piston_Mili"),
+    ...imgPaths("P25_Hidrolik_Piston_Mili", "P25_Hydraulic_Piston_Rod.f3d"),
     steps: [
       "Üst göz: x=0 merkezli Ø70×40 mm göz, Ø30 H7 delikli.",
       "REV. 4.2 Ø40 BOYUN: x=21..42 mm arası Ø40 mm silindir (göze 56 mm kirişle tam katı Join olur, P28 42 mm aralığından +1 mm/taraf geçer!).",
@@ -487,7 +487,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø99,5 × 60 mm (M36×2 iç diş, 3 kanal)",
     pdfPage: 37,
-    ...imgPaths("P26_Hidrolik_Piston_Kafasi"),
+    ...imgPaths("P26_Hidrolik_Piston_Kafasi", "P26_Hydraulic_Piston_Head.f3d"),
     steps: [
       "XY'de yarım kesit çiz (Revolve 360°): boy 60 mm, dış r=49,75 (Ø99,5), iç M36×2 dişli delik.",
       "2× keçe kanalı: Ø87,5 × 8 mm (x = 8..16 ve x = 44..52).",
@@ -506,7 +506,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø115 / M105×2×35 / Ø100 f7×15 (Boy 65, 2×Ø8×10)",
     pdfPage: 38,
-    ...imgPaths("P27_Hidrolik_Silindir_Bogaz_Kapagi"),
+    ...imgPaths("P27_Hidrolik_Silindir_Bogaz_Kapagi", "P27_Cylinder_Gland_Cap.f3d"),
     steps: [
       "XY'de yarım kesit çiz (Revolve 360°): toplam boy 65 mm, iç delik Ø55 H8.",
       "Dış kademeler: 15 mm baş Ø115 + 35 mm M105×2 dış diş + 15 mm kılavuz fatura Ø100 f7.",
@@ -527,7 +527,7 @@ export const PARTS: PartSpec[] = [
     qty: 6,
     dimensions: "Ø88,9 × 6,3 mm, Boy: 1140 mm",
     pdfPage: 23,
-    ...imgPaths("P12_Makas_Enine_Burulma_Borusu"),
+    ...imgPaths("P12_Makas_Enine_Burulma_Borusu", "P12_Scissor_Torsion_Tube.f3d"),
     steps: [
       "XZ düzleminde eş merkezli Ø88,9 dış ve Ø76,3 iç (t=6,3) iki daire çiz.",
       "Extrude Symmetric 1140 mm (Y = -570..+570). Hepsi bu!",
@@ -545,7 +545,7 @@ export const PARTS: PartSpec[] = [
     qty: 96,
     dimensions: "Ø45 r6 × 60 / Ø35 H7 | Flanş Ø60 × 5 (Top. 65)",
     pdfPage: 25,
-    ...imgPaths("P14_Flansli_Bronz_Yatak_Burcu"),
+    ...imgPaths("P14_Flansli_Bronz_Yatak_Burcu", "P14_Flanged_Bronze_Bushing.f3d"),
     steps: [
       "XY düzleminde eksen üstüne yarım L-kesit çiz: iç r=17,5 (Ø35 H7), gövde dış r=22,5 (Ø45, boy 60 mm), sol uç flanş r=30 (Ø60, kalınlık 5 mm, toplam boy 65 mm).",
       "Revolve 360° yap ve Bronze görünüm (Appearance) ata.",
@@ -563,7 +563,7 @@ export const PARTS: PartSpec[] = [
     qty: 28,
     dimensions: "Ø35 g6 × 150 mm (Kanal arası: 134 mm)",
     pdfPage: 26,
-    ...imgPaths("P15_Standart_Makas_Mafsal_Pimi"),
+    ...imgPaths("P15_Standart_Makas_Mafsal_Pimi", "P15_Scissor_Pivot_Pin.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=17,5, L=150 mm) + her iki uçtan 6,4 mm içeride 2× DIN 471 Ø35 segman kanalı (Ø33,0 × 1,6 mm; kanallar arası tam 134,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -581,7 +581,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "Ø35 g6 × 118 mm (Kanal arası: 101 mm)",
     pdfPage: 27,
-    ...imgPaths("P16_Sabit_Catal_Mafsal_Pimi"),
+    ...imgPaths("P16_Sabit_Catal_Mafsal_Pimi", "P16_Fixed_Clevis_Pivot_Pin.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=17,5, L=118 mm) + her iki uçtan 6,9 mm içeride 2× DIN 471 Ø35 kanalı (Ø33,0 × 1,6 mm; kanallar arası tam 101,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -599,7 +599,7 @@ export const PARTS: PartSpec[] = [
     qty: 12,
     dimensions: "Ø35 g6 × 165 mm (Kanal arası: 148 mm)",
     pdfPage: 28,
-    ...imgPaths("P17_Merkez_Senkronizasyon_Pimi"),
+    ...imgPaths("P17_Merkez_Senkronizasyon_Pimi", "P17_Center_Sync_Pivot_Pin.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=17,5, L=165 mm) + her iki uçtan 6,9 mm içeride 2× DIN 471 Ø35 kanalı (Ø33,0 × 1,6 mm; kanallar arası tam 148,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -617,7 +617,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø35 × 193 mm (Kanal arası: 179 mm)",
     pdfPage: 31,
-    ...imgPaths("P20_Alt_Tekerlek_Saplama_Mili"),
+    ...imgPaths("P20_Alt_Tekerlek_Saplama_Mili", "P20_Lower_Guide_Wheel_Axle.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=17,5, L=193 mm) + her iki uçtan 5,4 mm içeride 2× DIN 471 Ø35 kanalı (Ø33,0 × 1,6 mm; kanallar arası tam 179,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -635,7 +635,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø46 / Ø35 H9 × 95 mm",
     pdfPage: 33,
-    ...imgPaths("P22_Alt_Tekerlek_Ara_Burcu"),
+    ...imgPaths("P22_Alt_Tekerlek_Ara_Burcu", "P22_Lower_Wheel_Spacer_Sleeve.f3d"),
     steps: [
       "XZ düzleminde eş merkezli Ø46 dış ve Ø35 iç daire çiz, 95 mm Extrude yap.",
       "Her iki uca 1,5×45° pah (Chamfer) kır.",
@@ -653,7 +653,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø46 / Ø35 H9 × 30 mm",
     pdfPage: 34,
-    ...imgPaths("P23_Ust_Tekerlek_Ara_Burcu"),
+    ...imgPaths("P23_Ust_Tekerlek_Ara_Burcu", "P23_Upper_Wheel_Spacer_Sleeve.f3d"),
     steps: [
       "XZ düzleminde eş merkezli Ø46 dış ve Ø35 iç daire çiz, 30 mm Extrude yap.",
       "Her iki uca 1,5×45° pah (Chamfer) kır.",
@@ -671,7 +671,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "Ø30 g6 × 92 mm (Kanal arası: 76 mm)",
     pdfPage: 40,
-    ...imgPaths("P29_Hidrolik_Silindir_Baglanti_Pimi"),
+    ...imgPaths("P29_Hidrolik_Silindir_Baglanti_Pimi", "P29_Hydraulic_Cylinder_Pin.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=15,0, L=92 mm) + her iki uçtan 6,4 mm içeride 2× DIN 471 Ø30 kanalı (Ø28,6 × 1,6 mm; kanallar arası tam 76,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -689,7 +689,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "Ø35 × 128 mm (Kanal arası: 114 mm)",
     pdfPage: 51,
-    ...imgPaths("P38_Ust_Tekerlek_Saplama_Mili"),
+    ...imgPaths("P38_Ust_Tekerlek_Saplama_Mili", "P38_Upper_Guide_Wheel_Axle.f3d"),
     steps: [
       "XY'de yarım profil çiz (r=17,5, L=128 mm) + her iki uçtan 5,4 mm içeride 2× DIN 471 Ø35 kanalı (Ø33,0 × 1,6 mm; kanallar arası tam 114,0 mm).",
       "Uçlara 2×45° pah kır, Revolve 360° yap.",
@@ -709,7 +709,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1400 × 140 × 80 mm (t = 6, deliksiz)",
     pdfPage: 13,
-    ...imgPaths("P02_Alt_Sasi_Uc_Enine_Kirisi"),
+    ...imgPaths("P02_Alt_Sasi_Uc_Enine_Kirisi", "P02_Lower_Base_End_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 80×140 dış, 68×128 iç (t=6) dikdörtgen kutu profil çiz.",
       "Extrude Symmetric 1400 mm (Y = -700..+700). Delik yok!",
@@ -727,7 +727,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1400 × 140 × 120 mm (t = 8, üst 8× M12)",
     pdfPage: 14,
-    ...imgPaths("P03_Alt_Sasi_Orta_Sabitleme_Kirisi"),
+    ...imgPaths("P03_Alt_Sasi_Orta_Sabitleme_Kirisi", "P03_Lower_Base_Center_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 120×140 dış, 104×124 iç (t=8) kutu profil çiz, 1400 mm Extrude Symmetric yap.",
       "ÜST yüzeye alt P06 çatalları için 8× M12 dişli delik aç: X_lokal = ±30 (60 mm aralık), Y = ±667,5 ± 16 (32 mm aralık; grup merkezleri arası 1335 mm).",
@@ -745,7 +745,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "1430 × 120 × 55 mm (tw=7, tf=9, deliksiz)",
     pdfPage: 16,
-    ...imgPaths("P05_Tekerlek_Kilavuz_Rayi_UPN120"),
+    ...imgPaths("P05_Tekerlek_Kilavuz_Rayi_UPN120", "P05_Wheel_Guide_Rail_UPN120.f3d"),
     steps: [
       "YZ düzleminde UPN 120 C-profili çiz: yükseklik 120, flanş genişliği 55, gövde kalınlığı tw=7, flanş kalınlığı tf=9 mm (iç yükseklik 102, iç derinlik 48 mm).",
       "Extrude 1430 mm yap. Delik yok!",
@@ -763,7 +763,7 @@ export const PARTS: PartSpec[] = [
     qty: 6,
     dimensions: "200 × 180 × 15 mm (4× Ø18, patern 130×130)",
     pdfPage: 18,
-    ...imgPaths("P07_Zemin_Ankraj_Pabucu"),
+    ...imgPaths("P07_Zemin_Ankraj_Pabucu", "P07_Base_Anchor_Foot_Plate.f3d"),
     steps: [
       "XY düzleminde 200×180 dikdörtgen çiz, 15 mm Extrude yap.",
       "Merkezden simetrik 130×130 mm eksende (X=±65, Y=±65) 4× Ø18 delik aç (Rev. 4.2 günceli — P03'e +10 mm anahtar payı!).",
@@ -781,7 +781,7 @@ export const PARTS: PartSpec[] = [
     qty: 1,
     dimensions: "600 × 1400 × 10 mm (4× Ø11, patern 540×380)",
     pdfPage: 19,
-    ...imgPaths("P08_HPU_Montaj_Plakasi"),
+    ...imgPaths("P08_HPU_Montaj_Plakasi", "P08_HPU_Mounting_Base_Plate.f3d"),
     steps: [
       "XY düzleminde 600(X) × 1400(Y) dikdörtgen çiz, 10 mm Extrude yap.",
       "Plakanın tam merkezinden simetrik 540(X) × 380(Y) mm eksende 4× Ø11 delik aç (P30 etek delikleriyle 0,00 mm eşleşir).",
@@ -799,7 +799,7 @@ export const PARTS: PartSpec[] = [
     qty: 6,
     dimensions: "380 × 110 × 12 mm (2× Ø35 H7 @ 300, 4× R15)",
     pdfPage: 29,
-    ...imgPaths("P18_Merkez_Senkronizasyon_Plakasi"),
+    ...imgPaths("P18_Merkez_Senkronizasyon_Plakasi", "P18_Center_Sync_Link_Plate.f3d"),
     steps: [
       "XZ düzleminde 380×110 dikdörtgen çiz, 4 köşeye R15 Fillet ver.",
       "Yatay eksende kenarlardan 40 mm içeride (araları tam 300 ± 0,05 mm) 2× Ø35 H7 delik aç.",
@@ -818,7 +818,7 @@ export const PARTS: PartSpec[] = [
     qty: 16,
     dimensions: "56 × 88 × 15 mm (R28, Ø30 H7, h=60)",
     pdfPage: 39,
-    ...imgPaths("P28_Hidrolik_Silindir_Baglanti_Kulagi"),
+    ...imgPaths("P28_Hidrolik_Silindir_Baglanti_Kulagi", "P28_Cylinder_Mounting_Clevis_Lug.f3d"),
     steps: [
       "XZ düzleminde taban 56 mm (-28..+28), iki kenar 60 mm dik çık, (0, 60) merkezli R28 yarım daire (toplam boy 88 mm) kapat.",
       "(0, 60) merkezine Ø30 H7 pim deliği aç. Extrude Symmetric 15 mm yap.",
@@ -836,7 +836,7 @@ export const PARTS: PartSpec[] = [
     qty: 2,
     dimensions: "1680 × 140 × 100 mm (t=6, alt 8× M12)",
     pdfPage: 43,
-    ...imgPaths("P32A_Ust_Platform_Sabit_Mafsal_Kirisi"),
+    ...imgPaths("P32A_Ust_Platform_Sabit_Mafsal_Kirisi", "P32A_Upper_Fixed_Pivot_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 100×140 dış, 88×128 iç (t=6) kutu profil çiz, 1680 mm Extrude Symmetric yap.",
       "ALT yüzeye üst P06 çatalları için 8× M12 (Ø10,2 + iç kaynak somun) delik aç: 60(X) × 32(Y) patern, grup merkezleri Y = ±602,5 (araları 1205 mm).",
@@ -854,7 +854,7 @@ export const PARTS: PartSpec[] = [
     qty: 4,
     dimensions: "1680 × 140 × 100 mm (t = 6, deliksiz)",
     pdfPage: 45,
-    ...imgPaths("P32C_Ust_Platform_Ara_Enine_Kirisi"),
+    ...imgPaths("P32C_Ust_Platform_Ara_Enine_Kirisi", "P32C_Upper_Mid_Crossbeam.f3d"),
     steps: [
       "XZ düzleminde 100×140 dış, 88×128 iç (t=6) kutu profil çiz, 1680 mm Extrude Symmetric yap. Delik yok!",
     ],
@@ -871,7 +871,7 @@ export const PARTS: PartSpec[] = [
     qty: 8,
     dimensions: "1430 × 55 × 19 mm (Dolu dikdörtgen lama)",
     pdfPage: 50,
-    ...imgPaths("P37_Ray_Yukseltme_Altligi"),
+    ...imgPaths("P37_Ray_Yukseltme_Altligi", "P37_Guide_Rail_Riser_Bar.f3d"),
     steps: [
       "YZ düzleminde 55×19 mm dolu dikdörtgen çiz, 1430 mm Extrude yap. Hepsi bu!",
     ],

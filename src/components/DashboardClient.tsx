@@ -93,10 +93,13 @@ export default function DashboardClient() {
     try {
       const zip = new JSZip();
       for (const rec of entries) {
-        const res = await fetch(rec.download_url);
+        const res = await fetch(rec.raw_url || rec.download_url);
         if (!res.ok) continue;
         const blob = await res.blob();
-        zip.file(rec.file_name, blob);
+        const standardName =
+          PARTS.find((p) => p.code === rec.part_code)?.f3dFileName ||
+          rec.file_name;
+        zip.file(standardName, blob);
       }
       const content = await zip.generateAsync({ type: "blob" });
       const url = URL.createObjectURL(content);
@@ -127,7 +130,7 @@ export default function DashboardClient() {
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                <Box className="w-3.5 h-3.5" /> 40 Benzersiz Parça + 7 Toolbox Ailesi
+                <Box className="w-3.5 h-3.5" /> 40 Benzersiz Parça + 6 Toolbox Parçası (21 Adet)
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${
@@ -443,7 +446,7 @@ export default function DashboardClient() {
                             e.stopPropagation();
                             const a = document.createElement("a");
                             a.href = sub.download_url;
-                            a.download = sub.file_name;
+                            a.download = part.f3dFileName;
                             document.body.appendChild(a);
                             a.click();
                             a.remove();

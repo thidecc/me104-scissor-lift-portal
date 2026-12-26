@@ -6,7 +6,7 @@ import { Layers, Wrench, GitMerge, ClipboardCheck, FileText } from "lucide-react
 
 const NAV_ITEMS = [
   { href: "/", label: "Ekip & Parçalar", icon: Layers },
-  { href: "/toolbox", label: "Toolbox (T1–T7)", icon: Wrench },
+  { href: "/toolbox", label: "Toolbox (21 Adet)", icon: Wrench },
   { href: "/montaj", label: "Montaj & Joint", icon: GitMerge },
   { href: "/teslim", label: "ME 104 Teslim", icon: ClipboardCheck },
 ];
