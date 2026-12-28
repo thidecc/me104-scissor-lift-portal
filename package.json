@@ -1,18 +1,19 @@
 {
-  "name": "me104-scissor-lift-portal",
+  "name": "final-notlarim",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
-    "jszip": "^3.10.1",
+    "jspdf": "^2.5.2",
     "lucide-react": "^0.468.0",
     "next": "^15.5.9",
+    "pdfjs-dist": "^4.8.69",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
