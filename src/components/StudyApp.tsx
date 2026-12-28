@@ -139,11 +139,13 @@ export default function StudyApp() {
         }
       } catch (err) {
         console.error("Veritabanı başlatma hatası:", err);
-        setInitError(
+        const detail =
           err instanceof Error
             ? err.message
-            : "Veritabanına bağlanılamadı. Supabase SQL kurulumunu çalıştırdığından emin ol."
-        );
+            : typeof err === "object" && err !== null && "message" in err
+              ? `${(err as { code?: string }).code ? `[${(err as { code?: string }).code}] ` : ""}${String((err as { message: unknown }).message)}`
+              : String(err);
+        setInitError(detail || "Veritabanına bağlanılamadı.");
       } finally {
         setLoading(false);
       }
